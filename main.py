@@ -70,3 +70,6 @@ def emojiSelector():
         emojiList = emojiList + f'<div class="emojiEntry"><img src="static/emotes/{file}"> <h2>:{file.removesuffix(".png").removeprefix("face-")}:</h2></div>\n'
     template = template.replace("$emoji", emojiList)
     return template
+
+if __name__ == '__main__':  
+   app.run(host="0.0.0.0", port=2673)
