@@ -25,11 +25,22 @@ def emotes(message):
     end_pt = message.find(":", start_pt + 1)
     emoji = message[start_pt: end_pt + 1]
     emoji = emoji.replace(":", "")
-    returnText = message.replace(f":{emoji}:", f'<img width="16px" src="static/emotes/face-{emoji}.png">')
+    returnText = message.replace(f":{emoji}:", f'<img width="20px" src="static/emotes/face-{emoji}.png">')
+    return returnText
+
+def images(message):
+    start_pt = message.find("|")
+    end_pt = message.find("|", start_pt + 1)
+    img = message[start_pt: end_pt + 1]
+    img = img.replace("|", "")
+    returnText = message.replace(f"|{img}|", f'<img src="{img}">')
     return returnText
 
 def addMessage(message, name):
     with open("internal/chathistory", "a") as f:
+        message = message.replace("<", "[")
+        message = message.replace(">", "]")
+        message = images(message)
         message = emotes(message)
         postTime = time.strftime('%l:%M%p %Z, %b %d, %Y')
         f.write(f"{name}[@spl]{postTime}[@spl]{message}\n")

@@ -1,0 +1,14 @@
+body {
+    flex-direction: column;
+    background: white;
+}
+
+.emojiEntry {
+    display: flex;
+    flex-direction: row;
+}
+
+.emojiEntry img {
+    width: 48px;
+    height: 48px;
+}
